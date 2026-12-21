@@ -364,6 +364,7 @@ export default async function Page({
     <div className="container-index py-[var(--space-7)]">
       <section>
         <h1 className="measure-prose">Curated project index</h1>
+        <a href="https://portfolio.velcrafting.com/">Explore the interactive portfolio ↗</a>
         <p className="measure-prose mt-[var(--space-4)]">
           A compact map of the systems I build: agent workbenches, local-first
           AI, simulations, MCP tooling, authority layers, governance scaffolds,
