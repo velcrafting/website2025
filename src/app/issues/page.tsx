@@ -5,30 +5,26 @@
 
 import Link from "next/link";
 
-import { listPublicIssues } from "@/editor/repository/public";
-import { openEditorStore } from "@/editor/repository/store";
-import { currentEditorEnvironment } from "@/editor/service";
+import {issues as publicIssues} from "@/lib/public-updates";
+import {SITE_URL} from "@/lib/seo";
+import {writing} from "@/lib/public-updates";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Issues",
+  alternates: {canonical: SITE_URL+"/issues"},
   description: "Published issues.",
 };
 
 export default async function IssuesIndexPage() {
-  const store = (await openEditorStore());
-  let issues: Awaited<ReturnType<typeof listPublicIssues>> = [];
-  try {
-    issues = (await listPublicIssues(store.db, currentEditorEnvironment()));
-  } finally {
-    (await store.close());
-  }
-
+  const [issues, posts] = await Promise.all([publicIssues(), writing().catch(() => [])]);
   return (
     <div className="container-index py-[var(--space-7)]">
       <h1>Issues</h1>
-      {issues.length === 0 ? (
+      <p><Link href="/blog">Browse all blog posts</Link></p>
+      {posts.map(post => <p key={post.slug}><Link href={"/updates/"+post.slug}>{post.title}</Link></p>)}
+      {!issues ? <p>The issue archive is temporarily unavailable.</p> : issues.length === 0 ? (
         <p className="mt-[var(--space-5)]">No issues have been published yet.</p>
       ) : (
         <ul className="mt-[var(--space-6)] flex list-none flex-col gap-[var(--space-5)] pl-0">
