@@ -81,7 +81,7 @@ const BRANCH_REPLIES: Record<Exclude<GuideChoiceId, "change-path">, GuideReply> 
       },
       {
         id: "booking",
-        label: "Schedule a chat",
+        label: "Book a Google Meet",
         description: "Choose a time for a 30-minute conversation.",
         href: SITE.bookingUrl,
         external: true,
@@ -118,7 +118,7 @@ const BRANCH_REPLIES: Record<Exclude<GuideChoiceId, "change-path">, GuideReply> 
       },
       {
         id: "booking",
-        label: "Schedule a chat",
+        label: "Book a Google Meet",
         description: "Choose a time for a 30-minute conversation.",
         href: SITE.bookingUrl,
         external: true,

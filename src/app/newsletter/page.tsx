@@ -46,7 +46,7 @@ export const generateMetadata = () =>
     title: "Connect",
     description:
       "Steven Pajewski — you can call me Vel. Save my contact, schedule a chat, join the newsletter, or find the work.",
-    canonicalPath: "/connect",
+    canonicalPath: "/newsletter",
   });
 
 export const revalidate = 3600;
@@ -116,7 +116,7 @@ export default async function ConnectPage() {
                   third-party loads until the visitor chooses to open it. */}
               <Button asChild variant="outline">
                 <a href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer">
-                  Schedule a chat <span aria-hidden="true">↗</span>
+                  Book a Google Meet <span aria-hidden="true">↗</span>
                 </a>
               </Button>
             </div>
