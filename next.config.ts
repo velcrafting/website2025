@@ -43,6 +43,15 @@ const withMDX = createMDX({
 });
 
 const config: NextConfig = {
+  async headers() {return [{source:'/media/:path*',headers:[
+    {key:'Cache-Control',value:'public, max-age=300, must-revalidate'},
+    {key:'Vercel-CDN-Cache-Control',value:'public, s-maxage=86400'}
+  ]}]},
+  async redirects() {return [
+    {source:'/studio',destination:'/',permanent:false},
+    {source:'/directory',destination:'/links',permanent:false},
+    {source:'/cinema',destination:'https://portfolio.velcrafting.com/',permanent:false}
+  ]},
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   experimental: { mdxRs: false },
   // Optional. Helps Vercel tracing when repo is in a subfolder locally.

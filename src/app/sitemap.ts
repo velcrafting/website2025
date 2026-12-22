@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, labs, posts, archive, updates] = await Promise.all([
     allPublicProjects(), allPublicLabs(), loadAllBlogPosts(), issues(), writing(),
   ]);
-  const paths = new Set([
+  const paths = new Set(["/experience","/research","/writing","/newsletter","/operations","/operations/privacy",
     "/", "/about", "/projects", "/blog", "/tools", "/connect", "/art", "/arcade", "/links", "/resume", "/arcade/reference-game.html",
     ...projects.map(p => "/projects/"+p.slug),
     ...labs.map(p => "/tools/"+p.slug),

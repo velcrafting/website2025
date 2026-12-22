@@ -10,7 +10,7 @@ export const SITE = {
   // Verified public booking page: resolves to Steven's 30-minute meeting page.
   // Single source for the scheduling destination so /connect and the contact
   // page cannot drift apart.
-  bookingUrl: "https://cal.com/spajewski/30min",
+  bookingUrl: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3tGXZJoki5NJXdULcgXgWq9TNTE8ruD5w7X6iOToddzt8dBIVNOc4cYwDvmFw1pAvbSk_UqPkh",
   links: {
     linkedin: "https://linkedin.com/in/spajewski",
     github: "https://github.com/velcrafting/",

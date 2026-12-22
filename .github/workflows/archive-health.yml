@@ -1,0 +1,21 @@
+name: Issue archive health
+on:
+  schedule:
+    - cron: '17 2,10,18 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify the public database read
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 25 --retry 1 https://www.velcrafting.com/issues -o archive.html
+          grep -Eq '<h1[^>]*>Issues</h1>' archive.html
+          if grep -Fq 'The issue archive is temporarily unavailable' archive.html; then
+            echo '::error::Archive returned its database error page'
+            exit 1
+          fi
+          grep -Eq 'No issues have been published yet[.]|href="/issues/[^"]+"' archive.html
