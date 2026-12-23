@@ -474,7 +474,7 @@ function contactLinks(){
  ['Résumé','/resume','M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6'],
  ['X','https://x.com/Velcrafting','M3 3h5l13 18h-5zM20 3l-6.8 7.5M3 21l7.7-8.4']
  ]
- return '<div class="socials" role="group" aria-label="Find Steven">'+items.map(([label,url,d])=>'<a href="'+siteHref(url)+'" aria-label="'+label+'" title="'+label+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg></a>').join('')+'</div>'
+ return '<a class="client-login" href="https://client.velcrafting.com/">Client login</a><div class="socials" role="group" aria-label="Find Steven">'+items.map(([label,url,d])=>'<a href="'+siteHref(url)+'" aria-label="'+label+'" title="'+label+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg></a>').join('')+'</div>'
 }
 
 function afterFilm(reel=false){
