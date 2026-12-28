@@ -1,3 +1,4 @@
+;(() => { const s=document.createElement("script"); s.src="/measurement.js"; document.head.append(s) })()
 const mainOrigin='https://www.velcrafting.com', cinemaOrigin='https://portfolio.velcrafting.com'
 const isCinema=document.documentElement.hasAttribute('data-cinema')
 function siteHref(url){
@@ -444,6 +445,7 @@ document.addEventListener('click',async e=>{
     review(true)
     return
    }
+   dispatchEvent(new Event("vel-contact-draft"))
    location.href='mailto:steven@velcrafting.com?subject='+encodeURIComponent(kind.value+' inquiry')+'&body='+encodeURIComponent(body)
   }
   dialog.showModal()
