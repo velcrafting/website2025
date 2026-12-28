@@ -12,6 +12,7 @@
   const enabled = () => eligible() && !blocked && choice() === 'yes'
   const dl = window.dataLayer = window.dataLayer || []
   function tag(){ dl.push(arguments) }
+  window.gtag = tag
   let started = false, previous = ''
   function event(name, path = location.pathname) {
     if (!started || !enabled()) return
@@ -31,9 +32,10 @@
     started = true
     window['ga-disable-' + id] = false
     tag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'})
-    tag('js',new Date())
+    tag("set",{send_page_view:false,page_location:location.origin+location.pathname,page_title:location.pathname,page_referrer:""})
     tag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,
       page_location:location.origin+location.pathname,page_title:location.pathname,page_referrer:'',cookie_domain:'velcrafting.com'})
+    tag("js",new Date())
     const script = document.createElement('script')
     script.referrerPolicy = 'no-referrer'
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id
